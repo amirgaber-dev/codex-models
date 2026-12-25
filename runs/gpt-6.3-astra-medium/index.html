@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلتي</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="43" height="46" viewBox="0 0 44 48" aria-hidden="true"><path fill="currentColor" d="M22 47S3 31 3 20a19 19 0 1 1 38 0c0 11-19 27-19 27"/><path fill="white" d="M9 26C17 23 12 12 30 11 16 15 26 27 15 33zM24 31c7-7-4-14 10-17-8 5 4 11-10 17"/></svg><span data-t="brand"></span></div>
+<nav><button id="book" class="active"><i data-i="route"></i><span data-t="book"></span></button><button id="history"><i data-i="history"></i><span data-t="history"></span></button></nav>
+<div class="prefs"><button id="lang"></button><button id="theme"></button></div>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<h1 data-t="title"></h1>
+<div class="locations">
+<label><i class="origin"></i><span data-t="from"></span><select id="from"></select><i data-i="down"></i></label>
+<label><i data-i="pin"></i><span data-t="to"></span><select id="to"></select><i data-i="down"></i></label>
+<button id="swap"><i data-i="swap"></i></button>
+</div>
+<h2 data-t="vehicle"></h2>
+<div id="cars"></div>
+<div class="inputs">
+<label><span data-t="time"></span><span class="field"><i data-i="clock"></i><input type="time" required value="10:00" id="time"></span></label>
+<label><span data-t="code"></span><span class="field"><i data-i="tag"></i><input autocomplete="off" id="code"></span></label>
+</div>
+<div id="notice" role="status"></div>
+<div class="fare" aria-live="polite">
+<div><span data-t="price"></span><b id="price"></b></div>
+<div class="saving"><span data-t="discount"></span><b id="discount"></b></div>
+<div><span data-t="tax"></span><b id="tax"></b></div>
+<div class="total"><span data-t="total"></span><strong id="total"></strong></div>
+</div>
+<button class="primary" id="start"><span data-t="start"></span><i data-i="arrow"></i></button>
+</section>
+<section class="map">
+<div id="viewport">
+<div id="locationsHint" aria-live="polite"></div>
+<div id="world">
+<svg id="city" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="markers"></div>
+<div id="driver" hidden></div>
+</div>
+<div class="zoom"><button id="plus">+</button><button id="minus">−</button></div>
+<button id="center"><i data-i="center"></i></button>
+</div>
+<div id="stats"><div><i data-i="route"></i><span data-t="distance"></span><b id="distance"></b></div><div><i data-i="clock"></i><span data-t="duration"></span><b id="duration"></b></div></div>
+<div id="progress" hidden><span data-t="riding"></span><b id="remaining"></b><progress max="1" value="0"></progress></div>
+</section>
+</main>
+<dialog id="modal"><button id="close">×</button><h2 id="heading"></h2><div id="content"></div></dialog>
+</body></html>

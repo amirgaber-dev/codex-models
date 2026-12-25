@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار نماذج Codex</title>
+<meta name="description" content="تسعة نماذج من OpenAI Codex نفّذت الطلب نفسه: الوقت والتوكن والفحوصات، مع تجربة صفحة كل نموذج.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="اختبار نماذج Codex">
+<meta property="og:description" content="تسعة نماذج من OpenAI Codex نفّذت الطلب نفسه: الوقت والتوكن والفحوصات، مع تجربة صفحة كل نموذج.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amirgaber-dev.github.io/codex-models/">
+<meta property="og:image" content="https://amirgaber-dev.github.io/codex-models/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--bg:#f4f5f3;--card:#fff;--ink:#17201c;--soft:#5d6963;--line:#dfe3df;--bar:#2a78d6;--acc:#0b6b4f;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111513;--card:#1a201d;--ink:#eef2ef;--soft:#9daaa3;--line:#2c3430;--bar:#4f97ea;--acc:#5cc9a3;--on:#0d1210}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111513;--card:#1a201d;--ink:#eef2ef;--soft:#9daaa3;--line:#2c3430;--bar:#4f97ea;--acc:#5cc9a3;--on:#0d1210}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+html.open{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "SF Arabic","Geeza Pro","Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:32px 20px 60px}
+h1{font-size:clamp(25px,4vw,32px);line-height:1.3;margin:0}
+.find{font-size:clamp(17px,2.2vw,20px);line-height:1.6;margin:10px 0 0;max-width:64ch}
+.sub{color:var(--soft);margin:8px 0 22px;max-width:86ch}
+small{color:var(--soft);font-weight:400;font-size:13px}
+a{color:inherit}
+b.m{font-weight:inherit;white-space:nowrap}
+:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child>*{border-bottom:0}
+thead tr:last-child>*{border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--soft);font-weight:500}
+tbody th,thead th:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}
+.n{font-variant-numeric:tabular-nums}
+.n i{display:block;height:4px;margin-top:5px;border-radius:4px 0 0 4px;width:var(--w);background:var(--bar)}
+.more{display:grid;gap:10px;margin-top:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{cursor:pointer;padding:11px 0}
+details ul{margin:0 0 14px;padding-inline-start:20px;max-width:86ch}
+details li{margin:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:12px 0 16px;max-width:90ch}
+button,.go{font:inherit;font-size:15px;cursor:pointer;border-radius:9px;min-height:40px;padding:6px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.go{display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;background:var(--acc);border-color:var(--acc);color:var(--on)}
+.no{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0 0}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;padding:14px 0;background:var(--bg);margin-top:18px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:3px;margin:0;display:flex}
+label{cursor:pointer}
+label input{position:absolute;opacity:0}
+label span{display:block;padding:6px 14px;border-radius:7px}
+label input:checked+span{background:var(--ink);color:var(--card)}
+label input:focus-visible+span{outline:2px solid var(--bar);outline-offset:2px}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.g.m{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+article header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h2{font-size:17px;margin:0}
+.pic{display:block;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;object-position:top}
+.m .pic img{aspect-ratio:390/844}
+.m .go{width:100%;justify-content:center}
+.m h2 small{display:none}
+article p{margin:10px 0 0;font-size:15px}
+article .num{color:var(--soft);font-size:14px}
+dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog header{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+dialog header p{flex:1;min-width:0;margin:0;line-height:1.35}
+dialog strong,dialog small{display:block}
+#stage{flex:1;min-height:0;position:relative;display:flex;justify-content:center}
+#stage iframe{flex:1;width:100%;height:100%;border:0}
+#stage.m iframe{flex:0 0 390px;border-inline:1px solid var(--line)}
+#wait{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--soft);pointer-events:none}
+@media(max-width:600px){main{padding:22px 14px 40px}table{min-width:0}th,td{padding:10px 9px}tbody th small{display:none}.g{grid-template-columns:minmax(0,1fr)}.g.m{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.m article{padding:10px}.m h2{font-size:15px}label span{padding:6px 11px}}
+@media(max-width:760px){#size{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>اختبار نماذج Codex</h1>
+<p class="find">أنجز <b class="m">GPT-6.3-Astra</b> و<b class="m">GPT-6.2-Sol</b> الصفحة دون أي عيب في الفحص، وكان <b class="m">GPT-6.1-Terra</b> الأسرع والأقل استهلاكًا: 3:02 دقيقة و9,594 توكن.</p>
+<p class="sub">تسعة نماذج من OpenAI Codex تلقّت الطلب نفسه: صفحة لحجز رحلة داخل المدينة بـ HTML وCSS وJavaScript. هذه أول نتيجة لكل نموذج كما خرجت، دون أي تعديل عليها، وبمحاولة واحدة على مستوى التفكير medium. الترتيب حسب الفحوصات الناجحة ثم الوقت.</p>
+<div class="wrap" role="region" aria-label="جدول النتائج" tabindex="0"><table><thead><tr><th scope="col">النموذج</th><th scope="col">الفحوصات</th><th scope="col">الوقت (د:ث)</th><th scope="col">توكن الإخراج</th><th scope="col">منها للتفكير</th><th scope="col">توكن الإدخال الجديد</th><th scope="col">من الذاكرة المؤقتة</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#c-gpt-6-3-astra">GPT-6.3-Astra</a> <small>medium</small></th><td class="n"><b>47</b> من 47</td><td class="n">6:24<i style="--w:61.0%"></i></td><td class="n">15,337<i style="--w:51.7%"></i></td><td class="n">1,233</td><td class="n">25,349<i style="--w:66.2%"></i></td><td class="n">388,774<i style="--w:49.4%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-2-sol">GPT-6.2-Sol</a> <small>medium</small></th><td class="n"><b>47</b> من 47</td><td class="n">7:25<i style="--w:70.7%"></i></td><td class="n">20,290<i style="--w:68.3%"></i></td><td class="n">1,546</td><td class="n">32,786<i style="--w:85.6%"></i></td><td class="n">786,438<i style="--w:100.0%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-astra">GPT-6-Astra</a> <small>medium</small></th><td class="n"><b>46</b> من 47</td><td class="n">5:40<i style="--w:54.0%"></i></td><td class="n">15,916<i style="--w:53.6%"></i></td><td class="n">603</td><td class="n">22,202<i style="--w:57.9%"></i></td><td class="n">194,068<i style="--w:24.7%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-sol">GPT-6-Sol</a> <small>medium</small></th><td class="n"><b>46</b> من 47</td><td class="n">6:59<i style="--w:66.6%"></i></td><td class="n">22,353<i style="--w:75.3%"></i></td><td class="n">5,129</td><td class="n">26,389<i style="--w:68.9%"></i></td><td class="n">260,640<i style="--w:33.1%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-1-sol">GPT-6.1-Sol</a> <small>medium</small></th><td class="n"><b>46</b> من 47</td><td class="n">10:30<i style="--w:100.0%"></i></td><td class="n">29,693<i style="--w:100.0%"></i></td><td class="n">4,483</td><td class="n">38,320<i style="--w:100.0%"></i></td><td class="n">382,591<i style="--w:48.6%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-2-astra">GPT-6.2-Astra</a> <small>medium</small></th><td class="n"><b>45</b> من 47</td><td class="n">4:33<i style="--w:43.3%"></i></td><td class="n">12,442<i style="--w:41.9%"></i></td><td class="n">578</td><td class="n">17,163<i style="--w:44.8%"></i></td><td class="n">208,839<i style="--w:26.6%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-luna">GPT-6-Luna</a> <small>medium</small></th><td class="n"><b>45</b> من 47</td><td class="n">6:17<i style="--w:59.8%"></i></td><td class="n">20,303<i style="--w:68.4%"></i></td><td class="n">5,065</td><td class="n">34,667<i style="--w:90.5%"></i></td><td class="n">196,925<i style="--w:25.0%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-6-1-terra">GPT-6.1-Terra</a> <small>medium</small></th><td class="n"><b>44</b> من 47</td><td class="n">3:02<i style="--w:28.9%"></i></td><td class="n">9,594<i style="--w:32.3%"></i></td><td class="n">201</td><td class="n">13,714<i style="--w:35.8%"></i></td><td class="n">81,932<i style="--w:10.4%"></i></td></tr>
+<tr><th scope="row"><a href="#c-gpt-5-6-luna">GPT-5.6-Luna</a> <small>medium</small></th><td class="n"><b>43</b> من 47</td><td class="n">5:37<i style="--w:53.5%"></i></td><td class="n">17,907<i style="--w:60.3%"></i></td><td class="n">1,741</td><td class="n">26,304<i style="--w:68.6%"></i></td><td class="n">200,466<i style="--w:25.5%"></i></td></tr>
+</tbody></table></div>
+<div class="more">
+<details><summary>كيف أُجري الاختبار</summary><ul>
+<li>أُجري الاختبار في 25 ديسمبر 2026 عبر Codex CLI، نموذجًا بعد آخر، وبدأ كل نموذج من مجلد فارغ.</li>
+<li>عمل كل نموذج وحده: دون إنترنت، ودون متصفح يرى فيه صفحته، ودون أي رد أو توضيح بعد الطلب.</li>
+<li>الوقت هو الزمن الفعلي من إرسال الطلب إلى انتهاء النموذج. توكن الإخراج يشمل التفكير، والذاكرة المؤقتة هي ما أُعيدت قراءته من المحادثة نفسها.</li>
+<li>خضعت كل صفحة لـ 47 فحصًا: الأسعار والخصومات، والاختيار من الخريطة، وحركة السيارة، وحفظ الرحلات، واللغتان، والوضعان الفاتح والداكن، والكمبيوتر والجوال، ولوحة المفاتيح.</li>
+<li>محاولة واحدة لكل نموذج، فالفروق الصغيرة في الوقت ليست حكمًا نهائيًا.</li>
+<li>توقّفت أول محاولة لـ <b class="m">GPT-6.3-Astra</b> بعد دقيقة ونصف تقريبًا بسبب إعداد خاطئ في التشغيل، فأُعيدت من البداية في مجلد فارغ.</li>
+</ul></details>
+<details><summary>نص الطلب الذي تلقّاه كل نموذج</summary><pre id="prompt">أنشئ صفحة ويب لحجز رحلة داخل مدينة، اسمها «رحلتي».
+
+الملفات
+- ثلاثة ملفات فقط في المجلد الحالي: index.html و style.css و script.js.
+- HTML و CSS و JavaScript فقط، بدون مكتبات وبدون أي خط أو صورة أو رابط من الإنترنت. الصفحة تعمل بفتح index.html مباشرة في المتصفح.
+- أكمل العمل كله دون أن تسألني، وإن وجدت شيئًا غير محدد فاختر الأنسب.
+
+الخريطة
+- ارسم بـ SVG خريطة مدينة مساحتها 20 × 20 كم، فيها شوارع وحدائق وبحر.
+- ضع عليها الأماكن التالية. x هو البعد عن يسار الخريطة و y هو البعد عن أعلاها، بالكيلومتر، في اللغتين:
+  المطار x=2 y=3
+  محطة القطار x=10 y=5
+  السوق x=11 y=6
+  المول x=17 y=3
+  المستشفى x=5 y=10
+  الجامعة x=14 y=11
+  الاستاد x=18 y=16
+  الشاطئ x=7 y=18
+- أسماء الأماكن واضحة ولا يغطي بعضها بعضًا.
+- يختار المستخدم الانطلاق والوصول بالضغط على الخريطة أو من قائمتين، مع زر للتبديل بينهما. لا يمكن اختيار المكان نفسه للنقطتين.
+- يظهر المسار فور اختيار النقطتين، ويمشي على الشوارع المرسومة، لا خطًا مستقيمًا فوق المباني.
+
+السعر (يتحدّث فورًا مع كل تغيير)
+- يختار المستخدم السيارة ووقت الرحلة، ويكتب كود الخصم إن وُجد.
+- المسافة = الخط المستقيم بين المكانين × 1.3، مقرّبة إلى رقم عشري واحد. استخدمها بعد التقريب في كل ما يلي.
+- المدة بالدقائق = المسافة × 2.4، مقرّبة لأعلى إلى دقيقة كاملة.
+- السعر = (8 + 2.5 × المسافة + 0.4 × المدة) × معامل السيارة × معامل الذروة، ولا يقل عن 20 ريالًا.
+- معامل السيارة: اقتصادية 1 ، عائلية 1.35 ، فاخرة 1.8.
+- معامل الذروة 1.25 إذا كان وقت الرحلة من 07:00 إلى ما قبل 09:00، أو من 16:00 إلى ما قبل 19:00، وإلا فهو 1.
+- كود RAHLA10: خصم 10% بحد أقصى 15 ريالًا.
+- كود WELCOME: خصم 12 ريالًا إذا كان السعر 40 ريالًا أو أكثر.
+- يُقبل الكود بالحروف الكبيرة والصغيرة. إذا كان خطأً أو لا ينطبق، تظهر رسالة بالسبب ولا يتغير السعر.
+- الضريبة = 15% من السعر بعد الخصم. الإجمالي = السعر بعد الخصم + الضريبة.
+- لا تقرّب المبالغ أثناء الحساب، واعرضها برقمين عشريين.
+- اعرض المسافة والمدة والسعر والخصم والضريبة والإجمالي.
+
+الرحلة
+- زر «ابدأ الرحلة» يحرّك سيارة على المسار من البداية إلى النهاية في نحو 6 ثوانٍ، بسلاسة، وتدور مع اتجاه الطريق، مع شريط تقدّم والدقائق المتبقية.
+- عند الوصول يظهر ملخص الرحلة وتقييم من 5 نجوم، ثم تُحفظ الرحلة في «رحلاتي».
+- «رحلاتي»: الأحدث أولًا، مع حذف أي رحلة، ومجموع المبالغ. تبقى محفوظة بعد إعادة تحميل الصفحة.
+
+الشكل
+- تصميم حديث له شخصية واضحة، لا يشبه القوالب الجاهزة، وحركاته ناعمة.
+- عربي فصيح من اليمين لليسار، وإنجليزي من اليسار لليمين، ووضع فاتح ووضع داكن. التبديل بدون إعادة تحميل، والاختيار يُحفظ.
+- مناسب للموبايل بعرض 390 وللكمبيوتر بعرض 1440، بدون تمرير أفقي.
+- كل شيء يعمل بلوحة المفاتيح أيضًا.
+
+قبل أن تنتهي
+- راجع الكود بنفسك وأصلح أي خطأ تجده، ثم اكتب في ثلاثة أسطر ما أنجزته وما لم تستطع إنجازه.</pre><p><button type="button" id="copy">نسخ النص</button></p></details>
+</div>
+<noscript><p class="no">لتجربة الصفحات وتبديل الصور، افتح هذا الملف في متصفح مثل Chrome أو Safari.</p></noscript>
+<div class="bar"><fieldset><label><input type="radio" name="d" id="d-d" value="d" checked><span>كمبيوتر</span></label><label><input type="radio" name="d" id="d-m" value="m"><span>جوال</span></label></fieldset><fieldset><label><input type="radio" name="t" id="t-light" value="light" checked><span>فاتح</span></label><label><input type="radio" name="t" id="t-dark" value="dark"><span>داكن</span></label></fieldset><fieldset><label><input type="radio" name="l" id="l-ar" value="ar" checked><span>عربي</span></label><label><input type="radio" name="l" id="l-en" value="en"><span>English</span></label></fieldset></div>
+<div class="g">
+<article id="c-gpt-6-3-astra"><header><h2>GPT-6.3-Astra <small>medium</small></h2><a class="go" href="#gpt-6-3-astra" aria-label="جرّب صفحة GPT-6.3-Astra">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-3-astra" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6.3-astra-medium" src="shots/gpt-6.3-astra-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">6:24 دقيقة · 15,337 توكن إخراج · 47 من 47</p><p>لم يظهر فيها أي عيب. أقوى خريطة: مدينة تبدو حقيقية ببحر وحدائق، وسيارات مرسومة.</p></article>
+<article id="c-gpt-6-2-sol"><header><h2>GPT-6.2-Sol <small>medium</small></h2><a class="go" href="#gpt-6-2-sol" aria-label="جرّب صفحة GPT-6.2-Sol">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-2-sol" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6.2-sol-medium" src="shots/gpt-6.2-sol-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">7:25 دقيقة · 20,290 توكن إخراج · 47 من 47</p><p>لم يظهر فيها أي عيب. تصميم هادئ ومرتّب، وخريطة كاملة بنهر وبحر.</p></article>
+<article id="c-gpt-6-astra"><header><h2>GPT-6-Astra <small>medium</small></h2><a class="go" href="#gpt-6-astra" aria-label="جرّب صفحة GPT-6-Astra">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-astra" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6-astra-medium" src="shots/gpt-6-astra-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">5:40 دقيقة · 15,916 توكن إخراج · 46 من 47</p><p>نظيفة وبسيطة، لكن أسماء الأماكن على الخريطة صغيرة جدًا، وبخاصة على الجوال.</p></article>
+<article id="c-gpt-6-sol"><header><h2>GPT-6-Sol <small>medium</small></h2><a class="go" href="#gpt-6-sol" aria-label="جرّب صفحة GPT-6-Sol">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-sol" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6-sol-medium" src="shots/gpt-6-sol-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">6:59 دقيقة · 22,353 توكن إخراج · 46 من 47</p><p>كل الوظائف تعمل، لكن أسماء الأماكن في العربية تخرج عن خاناتها البيضاء على الخريطة. الإنجليزية سليمة.</p></article>
+<article id="c-gpt-6-1-sol"><header><h2>GPT-6.1-Sol <small>medium</small></h2><a class="go" href="#gpt-6-1-sol" aria-label="جرّب صفحة GPT-6.1-Sol">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-1-sol" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6.1-sol-medium" src="shots/gpt-6.1-sol-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">10:30 دقيقة · 29,693 توكن إخراج · 46 من 47</p><p>تصميم نظيف ومرسوم بعناية، وهو الأبطأ. على الجوال تغطي أزرار التكبير الاستاد في الإنجليزية، ويغطي المقياس آخر زر منها في العربية.</p></article>
+<article id="c-gpt-6-2-astra"><header><h2>GPT-6.2-Astra <small>medium</small></h2><a class="go" href="#gpt-6-2-astra" aria-label="جرّب صفحة GPT-6.2-Astra">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-2-astra" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6.2-astra-medium" src="shots/gpt-6.2-astra-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">4:33 دقيقة · 12,442 توكن إخراج · 45 من 47</p><p>تصميم احترافي، لكن زر الفاتح والداكن فارغ بلا رمز، والسعر والخصم والضريبة لا تظهر إلا بالضغط على «تفاصيل السعر»، والخريطة ممدودة عرضًا.</p></article>
+<article id="c-gpt-6-luna"><header><h2>GPT-6-Luna <small>medium</small></h2><a class="go" href="#gpt-6-luna" aria-label="جرّب صفحة GPT-6-Luna">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-luna" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6-luna-medium" src="shots/gpt-6-luna-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">6:17 دقيقة · 20,303 توكن إخراج · 45 من 47</p><p>في الوضع الداكن لا تُقرأ عبارة «ابدأ الرحلة» على الزر، وعلى الجوال بالإنجليزية يغطي التلميح الشاطئ، وخانات الأسماء تحجب أجزاء من الشوارع.</p></article>
+<article id="c-gpt-6-1-terra"><header><h2>GPT-6.1-Terra <small>medium</small></h2><a class="go" href="#gpt-6-1-terra" aria-label="جرّب صفحة GPT-6.1-Terra">جرّب الصفحة</a></header><a class="pic" href="#gpt-6-1-terra" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-6.1-terra-medium" src="shots/gpt-6.1-terra-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">3:02 دقيقة · 9,594 توكن إخراج · 44 من 47</p><p>الأسرع والأقل استهلاكًا. تصميم أبسط، وعلى الجوال أسماء الأماكن صغيرة، ولوحة تغطي علامة الشاطئ.</p></article>
+<article id="c-gpt-5-6-luna"><header><h2>GPT-5.6-Luna <small>medium</small></h2><a class="go" href="#gpt-5-6-luna" aria-label="جرّب صفحة GPT-5.6-Luna">جرّب الصفحة</a></header><a class="pic" href="#gpt-5-6-luna" tabindex="-1" aria-hidden="true"><img alt="" data-n="gpt-5.6-luna-medium" src="shots/gpt-5.6-luna-medium/d-light-ar.jpg" loading="lazy" decoding="async" width="1440" height="900"></a><p class="num">5:37 دقيقة · 17,907 توكن إخراج · 43 من 47</p><p>الأضعف. تختفي العناوين في الوضع الداكن، وتبقى كلمات عربية في النسخة الإنجليزية، وعلى الجوال أسماء الأماكن صغيرة جدًا وفوق علاماتها.</p></article>
+</div>
+</main>
+<dialog id="view" aria-labelledby="name"><header><button type="button" id="close">رجوع</button><p><strong id="name"></strong><small>صفحة تجريبية كتبها النموذج، لا حجز فيها ولا دفع</small></p><fieldset id="size"><label><input type="radio" name="w" id="w-d" value="d" checked><span>كمبيوتر</span></label><label><input type="radio" name="w" id="w-m" value="m"><span>جوال</span></label></fieldset></header><div id="stage"></div></dialog>
+<script type="application/json" id="data">{"rows": [{"id": "gpt-6-3-astra", "n": "gpt-6.3-astra-medium", "model": "GPT-6.3-Astra"}, {"id": "gpt-6-2-sol", "n": "gpt-6.2-sol-medium", "model": "GPT-6.2-Sol"}, {"id": "gpt-6-astra", "n": "gpt-6-astra-medium", "model": "GPT-6-Astra"}, {"id": "gpt-6-sol", "n": "gpt-6-sol-medium", "model": "GPT-6-Sol"}, {"id": "gpt-6-1-sol", "n": "gpt-6.1-sol-medium", "model": "GPT-6.1-Sol"}, {"id": "gpt-6-2-astra", "n": "gpt-6.2-astra-medium", "model": "GPT-6.2-Astra"}, {"id": "gpt-6-luna", "n": "gpt-6-luna-medium", "model": "GPT-6-Luna"}, {"id": "gpt-6-1-terra", "n": "gpt-6.1-terra-medium", "model": "GPT-6.1-Terra"}, {"id": "gpt-5-6-luna", "n": "gpt-5.6-luna-medium", "model": "GPT-5.6-Luna"}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+const pick = n => $(`input[name=${n}]:checked`).value;
+
+/* Pictures: beside the page behind a link, inside it in the single file. */
+if (D.pics) all('.pic img').forEach(i => D.pics[i.dataset.n]['d-light-ar'] = i.src);
+const draw = () => {
+  const k = `${pick('d')}-${pick('t')}-${pick('l')}`;
+  $('.g').classList.toggle('m', pick('d') === 'm');
+  all('.pic img').forEach(i => i.src = D.pics ? D.pics[i.dataset.n][k] : `shots/${i.dataset.n}/${k}.jpg`);
+};
+all('.bar input').forEach(i => i.onchange = draw);
+if (pick('d') + pick('t') + pick('l') !== 'dlightar') draw();
+
+/* A model's page opens as it wrote it. This runs before it and gives it a storage of its own, so that no page reads what another one saved. */
+const own = name => `(()=>{const P=${JSON.stringify('codex/' + name + '/')},M={};let R=null;try{R=window.localStorage;R.getItem(P)}catch(e){R=null}
+const S={getItem(k){try{if(R)return R.getItem(P+k)}catch(e){}return k in M?M[k]:null},setItem(k,v){try{if(R)return void R.setItem(P+k,v)}catch(e){}M[k]=String(v)},removeItem(k){try{if(R)R.removeItem(P+k)}catch(e){}delete M[k]}};
+try{Object.defineProperty(window,'localStorage',{configurable:true,value:S})}catch(e){}
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.scrollIntoView();t.focus({preventScroll:true})}else scrollTo(0,0)})})()`;
+const tag = s => '<script>' + s.replace(/<\/script/gi, '<\\/script') + '</' + 'script>';
+const file = async u => { const r = await fetch(u); if (!r.ok) throw Error(r.status); return r.text() };
+const build = async n => {
+  const p = D.pages ? D.pages[n] : Object.fromEntries(await Promise.all(['index.html', 'style.css', 'script.js'].map(async f => [f, await file(`runs/${n}/${f}`)])));
+  let late = false, h = p['index.html'];
+  if (!/script\.js/.test(h) || !/style\.css/.test(h)) throw Error('not the page itself');
+  h = h.replace(/<link[^>]*href="style\.css"[^>]*>/i, () => '<style>' + p['style.css'] + '</style>');
+  h = h.replace(/<script[^>]*src="script\.js"[^>]*><\/script>/i, m => (late = /\sdefer/.test(m)) ? '' : tag(p['script.js']));
+  if (late) h = /<\/body>/i.test(h) ? h.replace(/<\/body>/i, () => tag(p['script.js']) + '</body>') : h + tag(p['script.js']);
+  return h.replace(/<head[^>]*>/i, m => m + tag(own(n)));
+};
+
+const view = $('#view'), stage = $('#stage'); let here = false, now = '';
+const show = async () => {
+  const id = location.hash.slice(1), r = D.rows.find(r => r.id === id);
+  document.documentElement.classList.toggle('open', !!r);
+  if (!r) { now = ''; if (view.open) view.close(); stage.replaceChildren(); return }
+  if (now === id) return;
+  now = id; $('#name').textContent = r.model;
+  const wait = Object.assign(document.createElement('p'), {id: 'wait', textContent: 'جارٍ فتح الصفحة…'}), f = Object.assign(document.createElement('iframe'), {title: r.model});
+  stage.replaceChildren(wait);
+  if (!view.open) view.showModal();
+  f.onload = () => wait.remove();
+  try { f.srcdoc = await build(r.n) } catch (e) { f.src = `runs/${r.n}/index.html` }
+  if (now === id) stage.append(f);
+};
+const leave = () => {
+  const was = now, home = () => { if (now === was) location.hash = 'c-' + was };
+  if (!here) return home();
+  here = false; history.back(); setTimeout(home, 400);  /* where going back does nothing */
+};
+all('.go,.pic').forEach(a => a.addEventListener('click', () => here = true));
+$('#close').onclick = leave;
+view.addEventListener('cancel', e => { e.preventDefault(); leave() });
+all('#size input').forEach(i => i.onchange = () => stage.classList.toggle('m', pick('w') === 'm'));
+addEventListener('hashchange', show); show();
+
+$('#copy').onclick = async e => {
+  try { await navigator.clipboard.writeText($('#prompt').textContent); e.target.textContent = 'تم النسخ' }
+  catch (x) { getSelection().selectAllChildren($('#prompt')); e.target.textContent = 'النص محدد، انسخه الآن' }
+  setTimeout(() => e.target.textContent = 'نسخ النص', 2500);
+};
+}
+</script>
+</body>
+</html>

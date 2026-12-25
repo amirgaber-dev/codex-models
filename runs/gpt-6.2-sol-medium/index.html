@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رحلتي</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="14" fill="currentColor"/>
+        <path d="M12 32h14c8 0 8-10 0-10h-8c-8 0-8-10 0-10h11" stroke="white" stroke-width="3.4" fill="none"/>
+        <circle cx="12" cy="32" r="4" fill="white"/>
+        <path d="M26 6l12 6-12 6 2-6z" fill="white"/>
+      </svg>
+      <span data-t="brand">رحلتي</span>
+    </div>
+    <nav>
+      <button id="historyButton"><i data-icon="history"></i><span data-t="history">رحلاتي</span></button>
+      <span class="divider"></span>
+      <button id="language"><i data-icon="globe"></i><span>EN</span></button>
+      <button id="theme"></button>
+    </nav>
+  </header>
+  <main>
+    <section class="booking" aria-labelledby="heading">
+      <h1 id="heading" data-t="book">احجز رحلتك</h1>
+      <div id="options">
+        <div class="locations">
+          <label><i class="startDot"></i><span data-t="from">الانطلاق</span>
+            <select id="from"></select><i data-icon="down"></i>
+          </label>
+          <label><i class="endDot" data-icon="pin"></i><span data-t="to">الوصول</span>
+            <select id="to"></select><i data-icon="down"></i>
+          </label>
+          <button id="swap" data-label="swap"><i data-icon="swap"></i></button>
+        </div>
+        <label class="field"><i data-icon="clock"></i><span data-t="time">وقت الرحلة</span>
+          <input type="time" id="time" required value="10:00" dir="ltr">
+        </label>
+        <fieldset>
+          <legend data-t="vehicle">اختر السيارة</legend>
+          <div id="vehicles"></div>
+        </fieldset>
+        <label class="field"><i data-icon="ticket"></i><span data-t="promo">كود الخصم</span>
+          <input id="code" dir="ltr" autocomplete="off" spellcheck="false" placeholder="اختياري" aria-describedby="feedback">
+        </label>
+        <div id="feedback" role="status"></div>
+      </div>
+      <section class="fare" aria-label="التكلفة" data-label="cost">
+        <div class="metrics">
+          <div><i data-icon="road"></i><span data-t="distance">المسافة</span><b id="distance"></b></div>
+          <div><i data-icon="clock"></i><span data-t="duration">المدة</span><b id="duration"></b></div>
+        </div>
+        <div class="row"><span data-t="price">سعر الرحلة</span><b id="price"></b></div>
+        <div class="row"><span data-t="discount">الخصم</span><b id="discount"></b></div>
+        <div class="row"><span data-t="tax">الضريبة (15%)</span><b id="tax"></b></div>
+        <div class="row total"><span data-t="total">الإجمالي</span><b id="total"></b></div>
+      </section>
+      <button class="primary" id="start"><span data-t="start">ابدأ الرحلة</span><i data-icon="arrow"></i></button>
+      <div id="progress" hidden>
+        <div class="row"><b data-t="moving">الرحلة جارية</b><span id="remaining" role="status"></span></div>
+        <progress max="1" value="0" data-label="moving"></progress>
+      </div>
+    </section>
+    <section class="map" data-label="map">
+      <div id="city">
+        <svg id="drawing" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="blocks" width="138" height="119" patternUnits="userSpaceOnUse">
+              <rect width="138" height="119" class="land"/>
+              <path class="buildings" d="M5 5h36v45H5zM49 5h29v19H49zM49 28h29v22H49zM87 5h45v23H87zM87 32h45v18H87zM5 60h20v51H5zM30 60h30v23H30zM30 88h30v23H30zM69 60h30v51H69zM104 60h28v30h-28zM104 94h28v17h-28z"/>
+              <path class="minor" d="M0 0H138V119H0ZM0 55H138M45 0V55M82 0V55M65 55V119"/>
+            </pattern>
+            <pattern id="trees" width="51" height="43" patternUnits="userSpaceOnUse">
+              <rect width="51" height="43" class="grass"/>
+              <circle cx="8" cy="8" r="4" class="tree"/><circle cx="34" cy="22" r="6" class="tree"/>
+              <circle cx="18" cy="31" r="3" class="tree"/>
+            </pattern>
+            <path id="coast" d="M-5 815Q70 800 115 849T252 884Q343 866 429 923T615 925Q704 860 798 922T1010 883V1010H-5Z"/>
+          </defs>
+          <rect width="1000" height="1000" fill="url(#blocks)"/>
+          <g id="districts"></g>
+          <g fill="url(#trees)">
+            <path d="M-5 327L107 301 164 370 126 433 0 480Z"/>
+            <path d="M282 87L426 42 461 139 327 175Z"/>
+            <path d="M614 287L741 328 729 422 634 405 589 348Z"/>
+            <path d="M821 477L935 502 914 590 773 568Z"/>
+            <path d="M304 618L382 577 446 603 414 729 288 706Z"/>
+            <path d="M523 764L631 707 738 745 696 837 544 879Z"/>
+            <path d="M63 680L185 660 192 754 94 782Z"/>
+          </g>
+          <path class="trail" d="M285 133L386 115 426 42M344 604L376 653 416 666M631 707L618 798 697 833M618 798L536 832M641 307L689 380 729 382M107 301L79 385 20 427"/>
+          <path class="water" d="M548 0Q580 76 555 122T610 205Q680 244 748 213T825 260Q887 364 1010 322V360Q864 390 799 277Q778 235 749 241T594 229Q499 184 527 111T516 0Z"/>
+          <ellipse class="water" cx="656" cy="781" rx="37" ry="20" transform="rotate(-25 656 781)"/>
+          <use href="#coast" class="sand"/>
+          <use href="#coast" class="water"/>
+          <path class="waves" d="M12 855Q70 845 100 880M190 933Q226 940 282 921M459 971Q522 987 574 967M684 920Q759 943 783 959M909 954L978 932"/>
+          <g id="roads"></g>
+          <path id="routeShadow"></path>
+          <path id="route"></path>
+        </svg>
+        <div id="markers"></div>
+        <div id="car" hidden aria-hidden="true">
+          <svg viewBox="0 0 48 30">
+            <rect x="3" y="3" width="42" height="24" rx="9" fill="#fff" stroke="#162642" stroke-width="2"/>
+            <path d="M28 5l8 3v14l-8 3zM10 6l5-1v20l-5-1z" fill="#223753"/>
+            <path d="M17 5h9v2h-9zM17 23h9v2h-9z" fill="#223753"/>
+            <path d="M6 9v4m0 4v4" stroke="#ff5656" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="zoom">
+        <button id="plus" data-label="plus">+</button>
+        <button id="minus" data-label="minus">−</button>
+        <button id="fit" data-label="fit"><i data-icon="fit"></i></button>
+      </div>
+      <div id="scale"></div>
+      <div id="hint" role="status"></div>
+    </section>
+  </main>
+  <dialog id="trips" aria-labelledby="tripsTitle">
+    <div class="row"><h2 id="tripsTitle" data-t="history">رحلاتي</h2><button data-label="close" class="close">×</button></div>
+    <div id="list"></div>
+    <div class="row total"><span data-t="sum">مجموع المبالغ</span><b id="sum"></b></div>
+  </dialog>
+  <dialog id="arrival" aria-labelledby="arrivalTitle">
+    <div class="row"><h2 id="arrivalTitle" data-t="arrived">وصلت إلى وجهتك</h2><button data-label="close" class="close">×</button></div>
+    <div id="summary"></div>
+    <fieldset><legend data-t="rate">قيّم رحلتك</legend><div id="stars"></div></fieldset>
+    <button class="primary" id="save" data-t="save">حفظ الرحلة</button>
+  </dialog>
+</body>
+</html>

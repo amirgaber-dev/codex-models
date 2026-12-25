@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رحلتي — حجز رحلة داخل المدينة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="رحلتي">
+        <span class="brand-mark">↗</span><span class="brand-name">رحلتي</span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الوضع" title="تبديل الوضع">☾</button>
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Change language">EN</button>
+        <button class="history-btn" id="historyBtn" type="button"><span>رحلاتي</span><b id="historyCount">0</b></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">تنقّل بذكاء</p>
+          <h1 data-i18n="heroTitle">رحلتك تبدأ من هنا<span>.</span></h1>
+          <p class="hero-sub" data-i18n="heroSub">اختر وجهتك داخل المدينة ودع الطريق يعتني بالباقي.</p>
+        </div>
+        <div class="status-pill"><i></i><span data-i18n="live">الخدمة متاحة الآن</span></div>
+      </section>
+
+      <section class="booking-grid">
+        <div class="map-card card">
+          <div class="card-head map-head">
+            <div><p class="section-kicker" data-i18n="cityMap">خريطة المدينة</p><h2 data-i18n="chooseRoute">ارسم مسارك</h2></div>
+            <div class="legend"><span><i class="legend-dot from"></i><span data-i18n="fromLegend">انطلاق</span></span><span><i class="legend-dot to"></i><span data-i18n="toLegend">وصول</span></span></div>
+          </div>
+          <div class="map-wrap" id="mapWrap">
+            <svg id="cityMap" viewBox="0 0 800 680" role="img" aria-label="خريطة مدينة رحلتي">
+              <defs>
+                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(38,47,55,.055)" stroke-width="1"/></pattern>
+                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#07151d" flood-opacity=".18"/></filter>
+              </defs>
+              <rect width="800" height="680" rx="28" class="map-bg"/>
+              <rect width="800" height="680" rx="28" fill="url(#gridPattern)"/>
+              <path class="water" d="M0 0H132C117 65 151 106 126 163C99 225 142 280 112 349C81 421 122 473 98 541C87 574 96 624 73 680H0Z"/>
+              <path class="park" d="M520 10c74 4 120 18 150 53-30 28-18 65-59 84-48 23-89-10-117-42-24-28-11-77 26-95Z"/>
+              <path class="park" d="M274 454c45-34 107-34 139 5 30 37 14 100-28 121-54 27-116 1-127-48-8-31-3-57 16-78Z"/>
+              <path class="park" d="M626 462c42-14 84 5 104 43 19 36-2 91-44 108-45 18-101-4-111-47-9-39 16-88 51-104Z"/>
+              <g class="roads" aria-hidden="true">
+                <path d="M150 70H754 M145 190H760 M135 315H760 M120 445H760 M135 565H760"/>
+                <path d="M180 35V635 M330 25V650 M475 35V650 M620 25V650 M730 50V630"/>
+                <path class="road-major" d="M90 385C240 350 385 390 510 360S680 280 770 300"/>
+                <path class="road-major" d="M264 15C250 170 280 277 257 390S270 560 295 665"/>
+              </g>
+              <g id="accessLayer" class="access-roads" aria-hidden="true"></g>
+              <path id="routePath" class="route-path" d="" fill="none"/>
+              <g id="placeLayer"></g>
+              <g id="car" class="car-marker" aria-hidden="true"><circle r="17"/><text y="6">↗</text></g>
+            </svg>
+            <div class="map-hint" data-i18n="mapHint">اضغط على نقطة أو اخترها من القائمة</div>
+          </div>
+        </div>
+
+        <aside class="controls-card card">
+          <div class="selection-block">
+            <div class="field-label"><span class="step">01</span><span data-i18n="startLabel">من أين نبدأ؟</span></div>
+            <div class="select-row"><select id="fromSelect" aria-label="نقطة الانطلاق"></select><button class="swap-btn" id="swapBtn" type="button" aria-label="تبديل نقطتي الانطلاق والوصول">⇄</button></div>
+          </div>
+          <div class="selection-block">
+            <div class="field-label"><span class="step">02</span><span data-i18n="endLabel">إلى أين نذهب؟</span></div>
+            <select id="toSelect" aria-label="نقطة الوصول"></select>
+          </div>
+          <div class="choice-row">
+            <div class="choice-field"><label for="carSelect" data-i18n="carLabel">نوع السيارة</label><select id="carSelect"><option value="economy" data-i18n="economy">اقتصادية</option><option value="family" data-i18n="family">عائلية</option><option value="luxury" data-i18n="luxury">فاخرة</option></select></div>
+            <div class="choice-field"><label for="timeInput" data-i18n="timeLabel">وقت الرحلة</label><input id="timeInput" type="time" value="12:30" aria-label="وقت الرحلة"></div>
+          </div>
+          <div class="discount-field"><label for="discountInput" data-i18n="discountLabel">كود الخصم <small data-i18n="optional">اختياري</small></label><div class="discount-row"><input id="discountInput" type="text" autocomplete="off" placeholder="RAHLA10" aria-label="كود الخصم"><button id="applyDiscount" type="button" data-i18n="apply">تطبيق</button></div><p class="discount-message" id="discountMessage" role="status"></p></div>
+          <div class="fare-box">
+            <div class="fare-line"><span data-i18n="distance">المسافة</span><b><span id="distanceValue">—</span> <small>كم</small></b></div>
+            <div class="fare-line"><span data-i18n="duration">المدة المتوقعة</span><b><span id="durationValue">—</span> <small data-i18n="minutes">دقيقة</small></b></div>
+            <div class="fare-line"><span data-i18n="baseFare">السعر</span><b><span id="priceValue">—</span> <small>ر.س</small></b></div>
+            <div class="fare-line discount-line"><span data-i18n="discount">الخصم</span><b id="discountValue">—</b></div>
+            <div class="fare-line"><span data-i18n="tax">الضريبة 15%</span><b><span id="taxValue">—</span> <small>ر.س</small></b></div>
+            <div class="total-line"><span data-i18n="total">الإجمالي</span><b><span id="totalValue">—</span> <small>ر.س</small></b></div>
+          </div>
+          <button class="primary-btn" id="startBtn" type="button"><span data-i18n="startRide">ابدأ الرحلة</span><span class="arrow">↗</span></button>
+          <p class="route-error" id="routeError" role="alert"></p>
+        </aside>
+      </section>
+
+      <section class="trip-live card" id="tripLive" hidden>
+        <div class="live-heading"><span class="live-icon">↗</span><div><p class="section-kicker" data-i18n="onTheWay">في الطريق</p><h2 id="liveTitle">المطار ← السوق</h2></div><strong id="etaText">6:00</strong></div>
+        <div class="progress-track"><div id="progressBar"></div></div><div class="progress-meta"><span id="progressText" data-i18n="tripStarting">الرحلة بدأت</span><span id="remainingText">—</span></div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="historyModal" hidden>
+      <section class="history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+        <button class="close-btn" id="closeHistory" type="button" aria-label="إغلاق">×</button>
+        <p class="section-kicker" data-i18n="yourTrips">سجلّك</p><h2 id="historyTitle" data-i18n="myTrips">رحلاتي</h2>
+        <div class="history-total"><span data-i18n="totalSpent">إجمالي الإنفاق</span><strong id="historyTotal">0.00 ر.س</strong></div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="summaryModal" hidden>
+      <section class="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle"><div class="success-mark">✓</div><p class="section-kicker" data-i18n="arrived">وصلت بسلام</p><h2 id="summaryTitle" data-i18n="tripComplete">اكتملت الرحلة</h2><p id="summaryRoute"></p><div class="summary-price" id="summaryPrice"></div><div class="rating"><p data-i18n="rateTrip">كيف كانت رحلتك؟</p><div id="stars" class="stars" role="radiogroup" aria-label="تقييم الرحلة"><button type="button" data-rating="1" aria-label="نجمة واحدة">★</button><button type="button" data-rating="2" aria-label="نجمتان">★</button><button type="button" data-rating="3" aria-label="ثلاث نجوم">★</button><button type="button" data-rating="4" aria-label="أربع نجوم">★</button><button type="button" data-rating="5" aria-label="خمس نجوم">★</button></div></div><button class="primary-btn" id="saveTripBtn" type="button" data-i18n="saveTrip">حفظ الرحلة</button></section>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

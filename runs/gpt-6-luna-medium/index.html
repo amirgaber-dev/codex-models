@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>رحلتي — احجز مشوارك داخل المدينة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="رحلتي"><span class="brand-mark">ر</span><span data-i="brand">رحلتي</span></a>
+      <div class="top-actions">
+        <button class="quiet-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="تبديل المظهر"><span class="theme-icon">◐</span><span data-i="theme">المظهر</span></button>
+      </div>
+    </header>
+    <section class="hero" id="top">
+      <div><div class="eyebrow"><span class="live-dot"></span><span data-i="eyebrow">تنقّل أسهل، يوم أجمل</span></div><h1 data-i="headline">مشوارك يبدأ <em>من هنا.</em></h1><p data-i="subtitle">اختر وجهتك، واترك لنا الطريق.</p></div>
+      <div class="hero-stamp"><span class="stamp-num">20</span><span data-i="stamp">كم² من المدينة<br>على خريطتك</span><span class="stamp-line"></span></div>
+    </section>
+    <div class="workspace">
+      <section class="map-card card" aria-label="خريطة المدينة">
+        <div class="map-head"><div><span class="section-kicker" data-i="city">المدينة</span><h2 data-i="mapTitle">خريطتك، بطريقتك</h2></div><div class="map-legend"><span><i class="legend-dot start-dot"></i><span data-i="start">الانطلاق</span></span><span><i class="legend-dot end-dot"></i><span data-i="destination">الوصول</span></span></div></div>
+        <div class="map-wrap">
+          <svg id="cityMap" viewBox="0 0 1000 1000" role="group" aria-label="خريطة تفاعلية للمدينة">
+            <defs>
+              <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+              <pattern id="waterLines" width="36" height="22" patternUnits="userSpaceOnUse"><path d="M0 12 Q9 4 18 12T36 12" fill="none" stroke="var(--water-line)" stroke-width="2" opacity=".7"/></pattern>
+              <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#24332d" flood-opacity=".2"/></filter>
+            </defs>
+            <rect class="map-ground" x="0" y="0" width="1000" height="1000" rx="20"/><rect x="0" y="0" width="1000" height="1000" fill="url(#grid)" opacity=".48"/>
+            <path class="sea" d="M0 860 Q90 830 185 866T385 858Q470 842 530 880L530 1000H0Z"/><path d="M0 860 Q90 830 185 866T385 858Q470 842 530 880L530 1000H0Z" fill="url(#waterLines)"/>
+            <text class="sea-label" x="115" y="950" data-i="sea">البحر</text>
+            <g class="parks"><path d="M300 96 Q380 70 420 112L434 188Q398 224 331 206L282 160Z"/><path d="M637 335 Q704 310 755 355L738 425Q672 451 621 409Z"/><path d="M120 586 Q179 560 230 594L226 666Q167 694 111 655Z"/><path d="M790 694 Q847 672 890 711L877 775Q827 798 782 761Z"/></g>
+            <text class="park-label" x="360" y="150" data-i="park">حديقة النخيل</text><text class="park-label" x="682" y="385" data-i="park2">حديقة الندى</text>
+            <g class="blocks" aria-hidden="true">
+              <path d="M70 65h112v72H70zM212 66h60v70h-60zM472 72h74v65h-74zM573 72h105v66H573zM728 75h95v69h-95zM854 71h82v76h-82z"/>
+              <path d="M70 188h118v70H70zM217 185h55v75h-55zM474 207h72v64h-72zM580 211h99v64h-99zM747 206h84v68h-84zM859 202h74v72h-74z"/>
+              <path d="M67 322h124v76H67zM219 323h56v75h-56zM485 311h65v70h-65zM572 307h111v72H572zM777 311h68v72h-68zM870 312h66v72h-66z"/>
+              <path d="M72 439h111v71H72zM218 443h57v66h-57zM468 456h85v70h-85zM585 445h89v69h-89zM747 455h85v70h-85zM858 448h79v75h-79z"/>
+              <path d="M70 719h115v73H70zM216 721h61v75h-61zM312 742h78v67h-78zM451 716h90v75h-90zM578 738h90v68h-90zM712 724h69v70h-69zM864 814h76v70h-76z"/>
+            </g>
+            <g class="roads" id="roads" aria-hidden="true"></g><polyline id="routeLine" class="route-line" points="" aria-hidden="true"/><g id="places"></g>
+            <g id="carMarker" class="car-marker" visibility="hidden" aria-hidden="true"><circle r="25" class="car-halo"/><g id="carShape"><rect x="-20" y="-12" width="40" height="24" rx="9"/><path d="M-9-12l5-8h11l7 8"/><circle cx="-11" cy="13" r="3"/><circle cx="11" cy="13" r="3"/><path d="M-14 1h28"/></g></g>
+            <g class="map-grid-labels" aria-hidden="true"><text x="20" y="986">0 km</text><text x="915" y="986">20 km</text></g>
+          </svg>
+          <div class="map-hint"><span class="hint-icon">⌖</span><span data-i="mapHint">اضغط على أي موقع لتحديده</span></div>
+        </div>
+        <div class="map-foot"><span><i class="road-sample"></i><span data-i="road">طرق المدينة</span></span><span><i class="park-sample"></i><span data-i="green">مساحات خضراء</span></span><span><i class="sea-sample"></i><span data-i="coast">الساحل</span></span></div>
+      </section>
+      <aside class="booking-column">
+        <section class="card booking-card">
+          <div class="card-heading"><div><span class="section-kicker" data-i="yourRide">رحلتك</span><h2 data-i="plan">خطّط لمشوارك</h2></div><span class="heading-icon">↗</span></div>
+          <div class="route-fields">
+            <label class="field"><span class="field-label"><i class="pin pin-start"></i><span data-i="from">من</span></span><select id="fromSelect" aria-label="الانطلاق"></select></label>
+            <button id="swapBtn" class="swap-btn" type="button" aria-label="تبديل الانطلاق والوصول" title="تبديل">↕</button>
+            <label class="field"><span class="field-label"><i class="pin pin-end"></i><span data-i="to">إلى</span></span><select id="toSelect" aria-label="الوصول"></select></label>
+          </div>
+          <div class="field-row">
+            <label class="field compact"><span class="field-label"><span data-i="car">السيارة</span></span><select id="carSelect" aria-label="السيارة"></select></label>
+            <label class="field compact"><span class="field-label"><span data-i="time">وقت الرحلة</span></span><input id="timeInput" type="time" value="10:00" aria-label="وقت الرحلة"></label>
+          </div>
+          <div class="discount-field"><label class="field-label" for="promoInput" data-i="promo">كود الخصم</label><div class="promo-row"><input id="promoInput" type="text" placeholder="مثال: RAHLA10" autocomplete="off"><button id="applyPromo" type="button" data-i="apply">تطبيق</button></div><p id="promoMessage" class="promo-message" aria-live="polite"></p></div>
+          <div class="estimate" aria-live="polite"><div class="estimate-head"><span data-i="estimate">تقدير الرحلة</span><span class="estimate-live"><i></i><span data-i="updated">محدّث الآن</span></span></div>
+            <div class="stats"><div><span class="stat-icon">↗</span><strong id="distanceVal">—</strong><small data-i="km">كم</small></div><div><span class="stat-icon">◷</span><strong id="durationVal">—</strong><small data-i="minutes">دقيقة</small></div></div>
+            <div class="fare-list"><div><span data-i="basePrice">السعر</span><strong id="baseFare">—</strong></div><div><span data-i="discount">الخصم</span><strong id="discountVal">− 0.00 ر.س</strong></div><div><span data-i="tax">الضريبة 15%</span><strong id="taxVal">—</strong></div><div class="total-row"><span data-i="total">الإجمالي</span><strong id="totalVal">—</strong></div></div>
+          </div>
+          <button id="startBtn" class="start-btn" type="button"><span data-i="begin">ابدأ الرحلة</span><span class="btn-arrow">←</span></button>
+          <p id="tripStatus" class="trip-status" aria-live="polite"></p>
+          <div id="progressPanel" class="progress-panel" hidden><div class="progress-top"><span id="progressLabel">رحلتك جارية</span><strong id="remainingLabel">—</strong></div><div class="progress-track"><span id="progressFill"></span></div></div>
+        </section>
+        <section class="card trips-card"><div class="trips-head"><div><span class="section-kicker" data-i="history">سجلّك</span><h2 data-i="myTrips">رحلاتي</h2></div><span id="tripCount" class="trip-count">0</span></div><div id="tripsList" class="trips-list"></div><div class="trips-total"><span data-i="spent">إجمالي المبالغ</span><strong id="spentTotal">0.00 ر.س</strong></div></section>
+      </aside>
+    </div>
+    <footer><span data-i="footer">رحلتك على مزاجك.</span><span>RAHLATI <b>·</b> 2026</span></footer>
+  </main>
+  <div id="arrivalModal" class="modal" hidden><div class="modal-backdrop"></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="arrivalTitle"><button id="closeModal" class="modal-close" type="button" aria-label="إغلاق">×</button><div class="arrival-mark">✓</div><span class="section-kicker" data-i="arrived">وصلت بالسلامة</span><h2 id="arrivalTitle" data-i="tripComplete">اكتملت رحلتك</h2><p id="arrivalRoute"></p><div id="arrivalSummary" class="arrival-summary"></div><div class="rating"><span data-i="rate">كيف كانت الرحلة؟</span><div id="stars" class="stars" role="radiogroup" aria-label="تقييم الرحلة"></div></div><button id="saveTrip" class="start-btn" type="button"><span data-i="save">حفظ الرحلة</span><span class="btn-arrow">←</span></button></section></div>
+  <script src="script.js"></script>
+</body>
+</html>
